@@ -9918,11 +9918,16 @@ export default withEnglishFallback({
     dataGridPrimaryKeyColumnColor: "Əsas açar sütunu",
     dataGridNotNullColumnColor: "Boş olmayan (NOT NULL) sütun",
     tabOverflowScope: "Tab siyahısı əhatəsi",
-    tabOverflowScopeDescription: "Yalnız iki sətirli qrup düzülüşündə tətbiq olunur: tab siyahısı cari qrupu, cari qrup və SQL tablarını (digər qrupların redaktə obyekti vasitəsilə açılan saxlanılan prosedurlar, funksiyalar, triggerlər, hadisələr və digər verilənlər bazası obyektlərinin SQL-i daxil deyil), cari qrup və bütün sorğu tablarını və ya bütün paneldəki bütün tabları göstərir.",
+    tabOverflowScopeDescription:
+      "Yalnız iki sətirli qrup düzülüşündə tətbiq olunur: tab siyahısı cari qrupu, cari qrup və SQL tablarını (digər qrupların redaktə obyekti vasitəsilə açılan saxlanılan prosedurlar, funksiyalar, triggerlər, hadisələr və digər verilənlər bazası obyektlərinin SQL-i daxil deyil), cari qrup və bütün sorğu tablarını və ya bütün paneldəki bütün tabları göstərir.",
     tabOverflowScopeGroup: "Qrup",
     tabOverflowScopeGroupAndSql: "Qrup & SQL",
     tabOverflowScopeGroupAndQuery: "Qrup & Sorğu",
     tabOverflowScopeAll: "Hamısı",
+    tabCloseJumpScope: "Tab bağlandıqdan sonra keçid",
+    tabCloseJumpScopeDescription: "Yalnız iki sətirli qrup düzülüşündə tətbiq olunur: aktiv tab bağlandıqdan sonra növbəti aktiv tab cari qrup daxilində və ya paneldəki bütün tablar arasından seçilir.",
+    tabCloseJumpScopeGroup: "Qrup daxilində",
+    tabCloseJumpScopeAll: "Hamısı",
   },
   driverStore: {
     jreDirRemoveFailed: "Köhnə JRE qovluğunu silmək mümkün olmadı: {path} (ilkin xəta: {error})",

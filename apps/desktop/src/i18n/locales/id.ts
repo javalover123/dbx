@@ -10749,11 +10749,16 @@ export default withEnglishFallback({
     dataGridPrimaryKeyColumnColor: "Kolom kunci utama",
     dataGridNotNullColumnColor: "Kolom non-null (NOT NULL)",
     tabOverflowScope: "Ruang lingkup daftar tab",
-    tabOverflowScopeDescription: "Hanya berlaku pada tata letak pengelompokan dua baris: daftar tab menampilkan grup saat ini, grup saat ini ditambah tab SQL (tidak termasuk SQL objek database seperti prosedur tersimpan, fungsi, pemicu, peristiwa, dll. yang dibuka melalui objek yang diedit di grup lain), grup saat ini ditambah semua tab kueri, atau semua tab di seluruh panel.",
+    tabOverflowScopeDescription:
+      "Hanya berlaku pada tata letak pengelompokan dua baris: daftar tab menampilkan grup saat ini, grup saat ini ditambah tab SQL (tidak termasuk SQL objek database seperti prosedur tersimpan, fungsi, pemicu, peristiwa, dll. yang dibuka melalui objek yang diedit di grup lain), grup saat ini ditambah semua tab kueri, atau semua tab di seluruh panel.",
     tabOverflowScopeGroup: "Grup",
     tabOverflowScopeGroupAndSql: "Grup & SQL",
     tabOverflowScopeGroupAndQuery: "Grup & Kueri",
     tabOverflowScopeAll: "Semua",
+    tabCloseJumpScope: "Tujuan setelah menutup tab",
+    tabCloseJumpScopeDescription: "Hanya berlaku pada tata letak pengelompokan dua baris: setelah menutup tab aktif, tab aktif berikutnya dipilih di dalam grup saat ini atau di antara semua tab di panel.",
+    tabCloseJumpScopeGroup: "Dalam grup",
+    tabCloseJumpScopeAll: "Semua",
   },
   driverStore: {
     jreDirRemoveFailed: "Gagal menghapus direktori JRE lama: {path} (galat asli: {error})",

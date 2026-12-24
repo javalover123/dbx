@@ -157,6 +157,8 @@ import { clearDataGridStructuredFilterStatesForTab, copyDataGridStructuredFilter
 import { clearDataGridSearchStatesForTab } from "@/lib/dataGrid/dataGridSearchStatePersistence";
 import { buildTabResultSnapshot, deleteTabResultSnapshot, pruneTabResultSnapshots, readTabResultSnapshot, tabResultCacheKey, writeTabResultSnapshot } from "@/lib/tabs/tabResultCache";
 import { estimateQueryResultsBytes, selectInactiveResultEvictions } from "@/lib/tabs/queryResultSize";
+import { resolveCloseTabNextActiveId, type TabCloseJumpScope } from "@/lib/tabs/tabCloseJump";
+import { tabGroupKeyFor } from "@/lib/tabs/tabGroupKey";
 import { queryResultBaseSql, queryResultExecutionSql, resultGroupGridInstanceKeys, syncTabTitleNumbers, TAB_TITLE_SUFFIX_MAX_LENGTH, tabDisplayTitle } from "@/lib/tabs/tabPresentation";
 import { isQueryExecutionErrorResult } from "@/lib/query/queryResultError";
 import { batchSqlRecoverySql, batchSqlRecoveryState, mergeBatchQueryResults, offsetBatchQueryResultIndexes, prepareBatchSqlRecovery, type BatchSqlRecoveryAction } from "@/lib/query/batchSqlRecovery";
@@ -5883,9 +5885,14 @@ export const useQueryStore = defineStore("query", () => {
     clearResultRuns(tabs.value[idx]);
     clearResultPayload(tabs.value[idx]);
     const owner = groupForTab(id);
-    const ownerIndexInGroup = owner ? owner.tabIds.indexOf(id) : -1;
+    const ownerTabIdsBefore = owner ? [...owner.tabIds] : [];
+    const closingTab = tabs.value[idx];
+    const ownerIndexInGroup = owner ? ownerTabIdsBefore.indexOf(id) : -1;
     const wasOwnerActive = owner?.activeTabId === id;
     const wasGlobalActive = activeTabId.value === id;
+    const editorSettings = useSettingsStore().editorSettings;
+    const useTwoRowGroup = editorSettings.tabGroupRows === "two-row" && editorSettings.tabGroupMode !== "none" && editorSettings.tabPlacement !== "left" && editorSettings.tabPlacement !== "right";
+    const closeJumpScope: TabCloseJumpScope = editorSettings.tabCloseJumpScope === "group" && useTwoRowGroup ? "group" : "all";
 
     if (!skipHistory) {
       recordClosedTabHistory(tabs.value[idx], owner?.id, ownerIndexInGroup >= 0 ? ownerIndexInGroup : undefined, discardDraft);
@@ -5898,8 +5905,10 @@ export const useQueryStore = defineStore("query", () => {
     if (owner) {
       owner.tabIds = owner.tabIds.filter((tabId) => tabId !== id);
       if (wasOwnerActive) {
-        const groupHistory = activeTabHistory.value.filter((tabId) => tabId !== id && owner.tabIds.includes(tabId));
-        owner.activeTabId = groupHistory[groupHistory.length - 1] ?? owner.tabIds[Math.min(ownerIndexInGroup, owner.tabIds.length - 1)] ?? null;
+        const connectionStore = useConnectionStore();
+        const tabsById = new Map(tabs.value.map((item) => [item.id, item]));
+        const groupKeyOf = (item: QueryTab) => tabGroupKeyFor(item, connectionStore.getConfig(item.connectionId), editorSettings.tabGroupMode);
+        owner.activeTabId = resolveCloseTabNextActiveId(closingTab, tabsById, ownerTabIdsBefore, activeTabHistory.value, closeJumpScope, groupKeyOf);
       }
       if (owner.tabIds.length === 0 && groups.value.length > 1) {
         const removedIndex = groups.value.findIndex((group) => group.id === owner.id);

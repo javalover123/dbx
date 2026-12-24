@@ -1,6 +1,7 @@
 import { sqlDiagnosticsPolicy, sqlDiagnosticsModeForSwitch } from "@/lib/settings/sqlSemanticDiagnostics";
 import { normalizeTabOverflowScope, type TabOverflowScope } from "@/lib/tabs/tabListScope";
-export type { TabOverflowScope };
+import { normalizeTabCloseJumpScope, type TabCloseJumpScope } from "@/lib/tabs/tabCloseJump";
+export type { TabOverflowScope, TabCloseJumpScope };
 import { normalizeUpdateDownloadSource } from "@/lib/updates/downloadSource";
 import { DEFAULT_TOOLBAR_ITEM_ORDER, normalizePinnedToolbarMenuItems, normalizeToolbarItemOrder, type ToolbarItemKey, type ToolbarMenuItemKey } from "@/lib/settings/toolbarCustomization";
 import { SIDEBAR_HOVER_DELAY_DEFAULT, normalizeSidebarHoverDelay } from "@/lib/sidebar/sidebarHoverSettings";
@@ -1199,6 +1200,8 @@ export interface EditorSettings {
   tabGroupRows: TabGroupRowMode;
   /** 右上角标签页列表在两行分组布局下显示的范围：当前分组、当前分组加全部 SQL 标签页、整个窗格。 */
   tabOverflowScope: TabOverflowScope;
+  /** 两行分组布局下关闭当前激活标签页后，下一个激活标签页的选择范围：当前分组内或整个窗格。 */
+  tabCloseJumpScope: TabCloseJumpScope;
   appLayout: "separated" | "classic";
   webLogoPosition: WebLogoPosition;
   pageSize: number;
@@ -1689,6 +1692,7 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
   tabDoubleClickAction: "default",
   tabGroupRows: "single",
   tabOverflowScope: "group",
+  tabCloseJumpScope: "all",
   appLayout: "classic",
   webLogoPosition: "left",
   pageSize: 100,
@@ -2549,6 +2553,7 @@ export function normalizeEditorSettings(settings: Partial<EditorSettings>, exist
     tabDoubleClickAction: normalizeTabDoubleClickAction(settings.tabDoubleClickAction),
     tabGroupRows: normalizeTabGroupRows(settings.tabGroupRows),
     tabOverflowScope: normalizeTabOverflowScope(settings.tabOverflowScope),
+    tabCloseJumpScope: normalizeTabCloseJumpScope(settings.tabCloseJumpScope),
     appLayout: settings.appLayout ?? DEFAULT_EDITOR_SETTINGS.appLayout,
     webLogoPosition: normalizeWebLogoPosition(settings.webLogoPosition),
     pageSize: normalizeResultPageSize(settings.pageSize),
@@ -3636,6 +3641,7 @@ export const useSettingsStore = defineStore("settings", () => {
     if (partial.tabDoubleClickAction !== undefined) editorSettings.value.tabDoubleClickAction = normalizeTabDoubleClickAction(partial.tabDoubleClickAction);
     if (partial.tabGroupRows !== undefined) editorSettings.value.tabGroupRows = normalizeTabGroupRows(partial.tabGroupRows);
     if (partial.tabOverflowScope !== undefined) editorSettings.value.tabOverflowScope = normalizeTabOverflowScope(partial.tabOverflowScope);
+    if (partial.tabCloseJumpScope !== undefined) editorSettings.value.tabCloseJumpScope = normalizeTabCloseJumpScope(partial.tabCloseJumpScope);
     if (partial.appLayout !== undefined) editorSettings.value.appLayout = partial.appLayout;
     if (partial.webLogoPosition !== undefined) editorSettings.value.webLogoPosition = normalizeWebLogoPosition(partial.webLogoPosition);
     if (partial.pageSize !== undefined) editorSettings.value.pageSize = normalizeResultPageSize(partial.pageSize);

@@ -9821,11 +9821,16 @@ export default withEnglishFallback({
     dataGridPrimaryKeyColumnColor: "Birincil anahtar sütunu",
     dataGridNotNullColumnColor: "NULL olmayan (NOT NULL) sütun",
     tabOverflowScope: "Sekme listesi kapsamı",
-    tabOverflowScopeDescription: "Yalnızca iki satırlı gruplama düzeninde geçerlidir: Sekme listesi geçerli grubu, geçerli grup artı SQL sekmelerini (diğer gruplardan düzenlenen nesnelerle açılan saklı yordam, işlev, tetikleyici, olay vb. veritabanı nesnesi SQL'leri hariç), geçerli grup artı tüm sorgu sekmelerini veya tüm bölmenin tüm sekmelerini gösterir.",
+    tabOverflowScopeDescription:
+      "Yalnızca iki satırlı gruplama düzeninde geçerlidir: Sekme listesi geçerli grubu, geçerli grup artı SQL sekmelerini (diğer gruplardan düzenlenen nesnelerle açılan saklı yordam, işlev, tetikleyici, olay vb. veritabanı nesnesi SQL'leri hariç), geçerli grup artı tüm sorgu sekmelerini veya tüm bölmenin tüm sekmelerini gösterir.",
     tabOverflowScopeGroup: "Grup",
     tabOverflowScopeGroupAndSql: "Grup & SQL",
     tabOverflowScopeGroupAndQuery: "Grup & Sorgu",
     tabOverflowScopeAll: "Tümü",
+    tabCloseJumpScope: "Sekme kapatıldıktan sonra hedef",
+    tabCloseJumpScopeDescription: "Yalnızca iki satırlı gruplu sekme çubuğunda geçerlidir: etkin sekmeyi kapattıktan sonra sonraki etkin sekme geçerli grup içinde veya paneldeki tüm sekmeler arasında seçilir.",
+    tabCloseJumpScopeGroup: "Grup içinde",
+    tabCloseJumpScopeAll: "Tümü",
   },
   driverStore: {
     jreDirRemoveFailed: "Eski JRE dizini kaldırılamadı: {path} (özgün hata: {error})",

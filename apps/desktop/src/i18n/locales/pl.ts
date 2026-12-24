@@ -10813,11 +10813,16 @@ export default withEnglishFallback({
     dataGridPrimaryKeyColumnColor: "Kolumna klucza głównego",
     dataGridNotNullColumnColor: "Kolumna NOT NULL",
     tabOverflowScope: "Zakres listy kart",
-    tabOverflowScopeDescription: "Działa tylko w dwurzędowym układzie grupowym: lista kart pokazuje bieżącą grupę, bieżącą grupę plus karty SQL (z wyłączeniem SQL obiektów bazy danych, takich jak procedury składowane, funkcje, wyzwalacze i zdarzenia, otwieranych przez edycję obiektów z innych grup), bieżącą grupę plus wszystkie karty zapytań albo wszystkie karty w całym okienku.",
+    tabOverflowScopeDescription:
+      "Działa tylko w dwurzędowym układzie grupowym: lista kart pokazuje bieżącą grupę, bieżącą grupę plus karty SQL (z wyłączeniem SQL obiektów bazy danych, takich jak procedury składowane, funkcje, wyzwalacze i zdarzenia, otwieranych przez edycję obiektów z innych grup), bieżącą grupę plus wszystkie karty zapytań albo wszystkie karty w całym okienku.",
     tabOverflowScopeGroup: "Grupowanie",
     tabOverflowScopeGroupAndSql: "Grupowanie i SQL",
     tabOverflowScopeGroupAndQuery: "Grupowanie i zapytania",
     tabOverflowScopeAll: "Wszystko",
+    tabCloseJumpScope: "Cel po zamknięciu karty",
+    tabCloseJumpScopeDescription: "Działa tylko w dwurzędowym układzie grupowym: po zamknięciu aktywnej karty następna aktywna karta jest wybierana w obrębie bieżącej grupy lub spośród wszystkich kart w okienku.",
+    tabCloseJumpScopeGroup: "W grupie",
+    tabCloseJumpScopeAll: "Wszystko",
   },
   driverStore: {
     jreDirRemoveFailed: "Nie udało się usunąć starego katalogu JRE: {path} (błąd: {error})",

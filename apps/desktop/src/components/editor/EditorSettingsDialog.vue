@@ -119,6 +119,7 @@ import {
   type TabGroupMode,
   type TabGroupRowMode,
   type TabOverflowScope,
+  type TabCloseJumpScope,
   type TabPlacement,
   type ConnectionTabColorScope,
   type TabSortMode,
@@ -943,6 +944,7 @@ const editTabMaxWidth = ref<number>(settingsStore.editorSettings.tabMaxWidth);
 const editTabDoubleClickAction = ref<EditorSettings["tabDoubleClickAction"]>(settingsStore.editorSettings.tabDoubleClickAction);
 const editTabGroupRows = ref<TabGroupRowMode>(settingsStore.editorSettings.tabGroupRows);
 const editTabOverflowScope = ref<TabOverflowScope>(settingsStore.editorSettings.tabOverflowScope);
+const editTabCloseJumpScope = ref<TabCloseJumpScope>(settingsStore.editorSettings.tabCloseJumpScope);
 const editLinuxFloatingFrameEnabled = ref(settingsStore.desktopSettings.linux_floating_frame_enabled ?? true);
 const editShowTrayIcon = ref(settingsStore.desktopSettings.show_tray_icon);
 const editQuitOnClose = ref(settingsStore.desktopSettings.quit_on_close);
@@ -1524,6 +1526,7 @@ function currentEditorSettingsDraft(): EditorSettingsDraft {
     tabDoubleClickAction: editTabDoubleClickAction.value,
     tabGroupRows: editTabGroupRows.value,
     tabOverflowScope: editTabOverflowScope.value,
+    tabCloseJumpScope: editTabCloseJumpScope.value,
     showColumnCommentsInHeader: editShowColumnCommentsInHeader.value,
     dataGridColumnCommentsInInfoArea: editDataGridColumnCommentsInInfoArea.value,
     showColumnTypesInHeader: editShowColumnTypesInHeader.value,
@@ -2405,6 +2408,7 @@ function syncEditorSettingsDraftFromStore() {
   editTabDoubleClickAction.value = settingsStore.editorSettings.tabDoubleClickAction;
   editTabGroupRows.value = settingsStore.editorSettings.tabGroupRows;
   editTabOverflowScope.value = settingsStore.editorSettings.tabOverflowScope;
+  editTabCloseJumpScope.value = settingsStore.editorSettings.tabCloseJumpScope;
   editShowColumnCommentsInHeader.value = settingsStore.editorSettings.showColumnCommentsInHeader;
   editDataGridColumnCommentsInInfoArea.value = settingsStore.editorSettings.dataGridColumnCommentsInInfoArea;
   editShowColumnTypesInHeader.value = settingsStore.editorSettings.showColumnTypesInHeader;
@@ -2622,6 +2626,7 @@ const editorSettingsDraftRefs: EditorSettingsDraftRefMap = {
   tabDoubleClickAction: editTabDoubleClickAction,
   tabGroupRows: editTabGroupRows,
   tabOverflowScope: editTabOverflowScope,
+  tabCloseJumpScope: editTabCloseJumpScope,
   showColumnCommentsInHeader: editShowColumnCommentsInHeader,
   dataGridColumnCommentsInInfoArea: editDataGridColumnCommentsInInfoArea,
   showColumnTypesInHeader: editShowColumnTypesInHeader,
@@ -3347,6 +3352,7 @@ function resetDefaultsForTab(tab: SettingsCategory) {
     editTabDoubleClickAction.value = DEFAULT_EDITOR_SETTINGS.tabDoubleClickAction;
     editTabGroupRows.value = DEFAULT_EDITOR_SETTINGS.tabGroupRows;
     editTabOverflowScope.value = DEFAULT_EDITOR_SETTINGS.tabOverflowScope;
+    editTabCloseJumpScope.value = DEFAULT_EDITOR_SETTINGS.tabCloseJumpScope;
     editShowTrayIcon.value = DEFAULT_DESKTOP_SETTINGS.show_tray_icon;
     editLinuxFloatingFrameEnabled.value = DEFAULT_DESKTOP_SETTINGS.linux_floating_frame_enabled ?? true;
     editQuitOnClose.value = DEFAULT_DESKTOP_SETTINGS.quit_on_close;
@@ -4292,6 +4298,10 @@ function setTabGroupRows(value: TabGroupRowMode) {
 
 function setTabOverflowScope(value: TabOverflowScope) {
   editTabOverflowScope.value = value;
+}
+
+function setTabCloseJumpScope(value: TabCloseJumpScope) {
+  editTabCloseJumpScope.value = value;
 }
 
 function setSidebarActivation(value: "single" | "double") {
@@ -10398,6 +10408,17 @@ onUnmounted(() => {
                         <SelectItem value="320">{{ t("settings.tabMaxWidthWide") }}</SelectItem>
                       </SelectContent>
                     </Select>
+                  </div>
+                  <div v-if="editTabGroupRows === 'two-row'" class="space-y-2">
+                    <Label>{{ t("settings.tabCloseJumpScope") }}</Label>
+                    <Select :model-value="editTabCloseJumpScope" @update:model-value="setTabCloseJumpScope($event as TabCloseJumpScope)">
+                      <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="group">{{ t("settings.tabCloseJumpScopeGroup") }}</SelectItem>
+                        <SelectItem value="all">{{ t("settings.tabCloseJumpScopeAll") }}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p class="text-xs text-muted-foreground">{{ t("settings.tabCloseJumpScopeDescription") }}</p>
                   </div>
                 </div>
               </div>
