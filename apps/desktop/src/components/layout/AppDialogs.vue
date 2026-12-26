@@ -72,10 +72,6 @@ const emit = defineEmits<{
   "update:showSqlParameterDialog": [value: boolean];
   dangerConfirm: [];
   sqlParametersConfirm: [sql: string];
-  connectStarted: [name: string];
-  connectSucceeded: [name: string];
-  connectSettled: [name: string];
-  connectFailed: [message: string];
   openDriverStore: [focus?: DriverStoreFocus];
   openTunnelProfileSettings: [];
   openEditorSettings: [section?: string];
@@ -192,10 +188,6 @@ watch(
     :plugin-provider="connectionPluginProvider"
     :initial-tab="connectionInitialTab"
     @update:open="emit('update:showConnectionDialog', $event)"
-    @connect-started="emit('connectStarted', $event)"
-    @connect-succeeded="emit('connectSucceeded', $event)"
-    @connect-settled="emit('connectSettled', $event)"
-    @connect-failed="emit('connectFailed', $event)"
     @open-driver-store="emit('openDriverStore', $event)"
     @open-tunnel-profile-settings="emit('openTunnelProfileSettings')"
   />

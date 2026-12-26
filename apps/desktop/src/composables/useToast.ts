@@ -35,8 +35,8 @@ toastState.nextId ??= 1;
 
 // "正在连接" toasts are tracked by connection name at module level so they can be
 // dismissed from anywhere. A connection dialog closes (and unmounts) the moment it
-// saves, so Vue drops its emitted "connectSettled"; the toast must not depend on
-// that component being alive. Keep the index global so hot reload does not leak it.
+// saves, so the toast must not depend on that component instance being alive.
+// Keep the index global so hot reload does not leak it.
 const connectingToastIds = globalThis.__DBX_CONNECTING_TOAST_IDS__ ?? (globalThis.__DBX_CONNECTING_TOAST_IDS__ = new Map<string, number>());
 const CONNECTING_TOAST_TIMEOUT_MS = 30000;
 

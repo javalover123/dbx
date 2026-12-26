@@ -6751,16 +6751,6 @@ onUnmounted(() => {
           @update:show-sql-parameter-dialog="showSqlParameterDialog = $event"
           @danger-confirm="onDangerConfirm"
           @sql-parameters-confirm="onSqlParametersConfirm"
-          @connect-succeeded="(name: string) => toast(t('connection.connectSuccess', { name }), 2000)"
-          @connect-failed="
-            (msg: string) =>
-              toast(
-                t('connection.connectFailed', {
-                  message: translateBackendError(t, msg),
-                }),
-                5000,
-              )
-          "
           @open-driver-store="
             setConnectionDialogOpen(false, { restoreFocus: false });
             openDriverStorePage($event);

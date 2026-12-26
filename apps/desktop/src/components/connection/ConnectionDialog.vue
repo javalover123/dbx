@@ -400,10 +400,6 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  connectStarted: [name: string];
-  connectSucceeded: [name: string];
-  connectSettled: [name: string];
-  connectFailed: [message: string];
   openDriverStore: [focus?: DriverStoreFocus];
   openTunnelProfileSettings: [];
 }>();
@@ -7526,15 +7522,13 @@ const autoConnectAfterSave = computed(() => {
 });
 
 function startSavedConnection(config: ConnectionConfig) {
-  emit("connectStarted", config.name);
-  // save() closes this dialog immediately, which unmounts it and makes Vue drop
-  // every later emit (including connectSettled). Drive the connecting toast directly
-  // from the global toast state so it is dismissed the moment the connection settles.
+  // save() closes this dialog immediately, which unmounts it; Vue drops emits from
+  // an unmounted instance, so drive all connection feedback through the global toast.
   showConnectingToast(config.name, t("connection.connecting", { name: config.name }));
   void store
     .connect(config)
     .then(() => {
-      emit("connectSucceeded", config.name);
+      toast(t("connection.connectSuccess", { name: config.name }), 2000);
       // Plugin connections have no default query tab: opening the workbench is
       // the same path a sidebar activation would take (openConnectionQuery).
       // Without it, "save and connect" only connects but never opens a window.
@@ -7552,11 +7546,10 @@ function startSavedConnection(config: ConnectionConfig) {
       if (message.includes(CONNECTION_ATTEMPT_CANCELLED_MESSAGE)) return;
       // Keep failed one-time connections available for retry and error inspection.
       // They are still removed by connectionStore.disconnect after a successful session.
-      emit("connectFailed", appendConnectionErrorHints(config, mongodbAuthFailureHint(translateBackendError(t, message)), t));
+      toast(t("connection.connectFailed", { message: appendConnectionErrorHints(config, mongodbAuthFailureHint(translateBackendError(t, message)), t) }), 5000);
     })
     // 无论成功 / 失败 / 被并发尝试取消，都要立刻收起「正在连接」提示。
     .finally(() => {
-      emit("connectSettled", config.name);
       dismissConnectingToast(config.name);
     });
 }
